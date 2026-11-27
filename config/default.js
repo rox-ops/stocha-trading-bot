@@ -70,18 +70,18 @@ module.exports = {
   // Alpaca: only symbol is needed (securityId ignored)
   watchlist: [
     // ----- DHAN (Indian stocks) -----
-    { symbol: 'RELIANCE',  securityId: '2885',  exchangeSegment: 'NSE_EQ' },
-    { symbol: 'TCS',       securityId: '11536', exchangeSegment: 'NSE_EQ' },
-    { symbol: 'INFY',      securityId: '1594',  exchangeSegment: 'NSE_EQ' },
-    { symbol: 'HDFCBANK',  securityId: '1333',  exchangeSegment: 'NSE_EQ' },
-    { symbol: 'ICICIBANK', securityId: '4963',  exchangeSegment: 'NSE_EQ' },
+    // { symbol: 'RELIANCE',  securityId: '2885',  exchangeSegment: 'NSE_EQ' },
+    // { symbol: 'TCS',       securityId: '11536', exchangeSegment: 'NSE_EQ' },
+    // { symbol: 'INFY',      securityId: '1594',  exchangeSegment: 'NSE_EQ' },
+    // { symbol: 'HDFCBANK',  securityId: '1333',  exchangeSegment: 'NSE_EQ' },
+    // { symbol: 'ICICIBANK', securityId: '4963',  exchangeSegment: 'NSE_EQ' },
 
     // ----- ALPACA (US stocks) — uncomment when BROKER=alpaca -----
-    // { symbol: 'AAPL',  securityId: '', exchangeSegment: 'NASDAQ' },
-    // { symbol: 'TSLA',  securityId: '', exchangeSegment: 'NASDAQ' },
-    // { symbol: 'NVDA',  securityId: '', exchangeSegment: 'NASDAQ' },
-    // { symbol: 'MSFT',  securityId: '', exchangeSegment: 'NASDAQ' },
-    // { symbol: 'AMZN',  securityId: '', exchangeSegment: 'NASDAQ' },
+    { symbol: 'AAPL',  securityId: '', exchangeSegment: 'NASDAQ' },
+    { symbol: 'TSLA',  securityId: '', exchangeSegment: 'NASDAQ' },
+    { symbol: 'NVDA',  securityId: '', exchangeSegment: 'NASDAQ' },
+    { symbol: 'MSFT',  securityId: '', exchangeSegment: 'NASDAQ' },
+    { symbol: 'AMZN',  securityId: '', exchangeSegment: 'NASDAQ' },
   ],
 
   // ---- PAPER TRADING ----

@@ -3,9 +3,9 @@
 //  Returns the right client based on config
 // =============================================
 
-const DhanClient   = require('../dhan/dhanClient');
-const AlpacaClient = require('../alpaca/alpacaClient');
-const logger       = require('../utils/logger');
+const DhanClient   = require('./dhan/dhanClient');
+const AlpacaClient = require('./alpaca/alpacaClient');
+const logger       = require('./utils/logger');
 
 /**
  * Returns the active broker client based on BROKER env var

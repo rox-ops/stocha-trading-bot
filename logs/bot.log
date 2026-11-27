@@ -1,0 +1,75 @@
+[2026-11-27 13:54:31] [INFO] ====================================
+[2026-11-27 13:54:31] [INFO]   STOCHASTIC TRADING BOT  v1.0
+[2026-11-27 13:54:31] [INFO] ====================================
+[2026-11-27 13:54:31] [INFO] 🏦 Broker: Alpaca Markets
+[2026-11-27 13:54:31] [INFO] [Alpaca] Initialized — 📄 Paper mode
+[2026-11-27 13:54:31] [INFO] 🏦 Active broker: ALPACA
+[2026-11-27 13:54:31] [INFO] 🤖 Stochastic Trading Bot starting...
+[2026-11-27 13:54:31] [INFO] 📊 Mode: PAPER
+[2026-11-27 13:54:31] [INFO] 🏦 Broker: ALPACA
+[2026-11-27 13:54:31] [INFO] ⏰ Scheduling [intraday] with cron: */5 9-15 * * 1-5
+[2026-11-27 13:54:32] [INFO] ✅ Bot started. Monitoring watchlist...
+[2026-11-27 13:54:32] [INFO] ✅ Dashboard running at http://localhost:3000
+[2026-11-27 13:54:32] [INFO] [Alpaca] WebSocket connected — authenticating...
+[2026-11-27 13:54:33] [INFO] [Alpaca] WebSocket authenticated ✅
+[2026-11-27 13:54:42] [INFO] [UI] Client connected: N7zCeR552ae5OYbPAAAA
+[2026-11-27 13:54:52] [INFO] 🔧 Manual trigger: [intraday]
+[2026-11-27 13:54:52] [INFO] 🔍 Analyzing RELIANCE [intraday] via alpaca
+[2026-11-27 13:54:53] [WARN] ⚠️ Not enough candles for RELIANCE
+[2026-11-27 13:54:53] [INFO] 🔍 Analyzing TCS [intraday] via alpaca
+[2026-11-27 13:54:53] [WARN] ⚠️ Not enough candles for TCS
+[2026-11-27 13:54:53] [INFO] 🔍 Analyzing INFY [intraday] via alpaca
+[2026-11-27 13:54:53] [INFO] [INFY][intraday] Signal: HOLD | K:31 D:33.86
+[2026-11-27 13:54:53] [INFO] 🔍 Analyzing HDFCBANK [intraday] via alpaca
+[2026-11-27 13:54:54] [WARN] ⚠️ Not enough candles for HDFCBANK
+[2026-11-27 13:54:54] [INFO] 🔍 Analyzing ICICIBANK [intraday] via alpaca
+[2026-11-27 13:54:54] [WARN] ⚠️ Not enough candles for ICICIBANK
+[2026-11-27 13:54:54] [INFO] 🔧 Manual trigger: [intraday]
+[2026-11-27 13:54:54] [INFO] 🔍 Analyzing RELIANCE [intraday] via alpaca
+[2026-11-27 13:54:54] [WARN] ⚠️ Not enough candles for RELIANCE
+[2026-11-27 13:54:54] [INFO] 🔍 Analyzing TCS [intraday] via alpaca
+[2026-11-27 13:54:54] [WARN] ⚠️ Not enough candles for TCS
+[2026-11-27 13:54:54] [INFO] 🔍 Analyzing INFY [intraday] via alpaca
+[2026-11-27 13:54:55] [INFO] [INFY][intraday] Signal: HOLD | K:31 D:33.86
+[2026-11-27 13:54:55] [INFO] 🔍 Analyzing HDFCBANK [intraday] via alpaca
+[2026-11-27 13:54:55] [WARN] ⚠️ Not enough candles for HDFCBANK
+[2026-11-27 13:54:55] [INFO] 🔍 Analyzing ICICIBANK [intraday] via alpaca
+[2026-11-27 13:54:55] [WARN] ⚠️ Not enough candles for ICICIBANK
+[2026-11-27 14:00:36] [INFO] ====================================
+[2026-11-27 14:00:36] [INFO]   STOCHASTIC TRADING BOT  v1.0
+[2026-11-27 14:00:36] [INFO] ====================================
+[2026-11-27 14:00:36] [INFO] 🏦 Broker: Alpaca Markets
+[2026-11-27 14:00:36] [INFO] [Alpaca] Initialized — 📄 Paper mode
+[2026-11-27 14:00:36] [INFO] 🏦 Active broker: ALPACA
+[2026-11-27 14:00:36] [INFO] 🤖 Stochastic Trading Bot starting...
+[2026-11-27 14:00:36] [INFO] 📊 Mode: PAPER
+[2026-11-27 14:00:36] [INFO] 🏦 Broker: ALPACA
+[2026-11-27 14:00:36] [INFO] ⏰ Scheduling [intraday] with cron: */5 9-15 * * 1-5
+[2026-11-27 14:00:36] [INFO] ✅ Bot started. Monitoring watchlist...
+[2026-11-27 14:00:36] [INFO] ✅ Dashboard running at http://localhost:3000
+[2026-11-27 14:00:37] [INFO] [Alpaca] WebSocket connected — authenticating...
+[2026-11-27 14:00:37] [INFO] [Alpaca] WebSocket authenticated ✅
+[2026-11-27 14:00:47] [INFO] [UI] Client connected: lRhx16581pGRDaV2AAAA
+[2026-11-27 14:00:47] [INFO] [UI] Client connected: gDI9e_VMBulc15QdAAAB
+[2026-11-27 14:00:57] [INFO] 🔧 Manual trigger: [intraday]
+[2026-11-27 14:00:57] [INFO] 🔍 Analyzing AAPL [intraday] via alpaca
+[2026-11-27 14:00:58] [INFO] [AAPL][intraday] Signal: HOLD | K:96.4 D:97.9
+[2026-11-27 14:00:58] [INFO] 🔍 Analyzing TSLA [intraday] via alpaca
+[2026-11-27 14:00:58] [INFO] [TSLA][intraday] Signal: WATCH_SELL | K:97.28 D:95.71
+[2026-11-27 14:00:58] [INFO] 🔍 Analyzing NVDA [intraday] via alpaca
+[2026-11-27 14:00:58] [INFO] [NVDA][intraday] Signal: WATCH_SELL | K:87.03 D:87.1
+[2026-11-27 14:00:58] [INFO] 🔍 Analyzing MSFT [intraday] via alpaca
+[2026-11-27 14:00:58] [INFO] [MSFT][intraday] Signal: HOLD | K:67.17 D:50.46
+[2026-11-27 14:00:58] [INFO] 🔍 Analyzing AMZN [intraday] via alpaca
+[2026-11-27 14:00:59] [INFO] [AMZN][intraday] Signal: WATCH_SELL | K:93.61 D:87.25
+[2026-11-27 14:07:50] [INFO] 🔧 Manual trigger: [intraday]
+[2026-11-27 14:07:50] [INFO] 🔍 Analyzing AAPL [intraday] via alpaca
+[2026-11-27 14:07:50] [INFO] [AAPL][intraday] Signal: HOLD | K:96.4 D:97.9
+[2026-11-27 14:07:50] [INFO] 🔍 Analyzing TSLA [intraday] via alpaca
+[2026-11-27 14:07:51] [INFO] [TSLA][intraday] Signal: WATCH_SELL | K:97.28 D:95.71
+[2026-11-27 14:07:51] [INFO] 🔍 Analyzing NVDA [intraday] via alpaca
+[2026-11-27 14:07:51] [INFO] [NVDA][intraday] Signal: WATCH_SELL | K:86.31 D:86.65
+[2026-11-27 14:07:51] [INFO] 🔍 Analyzing MSFT [intraday] via alpaca
+[2026-11-27 14:07:51] [INFO] [MSFT][intraday] Signal: HOLD | K:67.17 D:50.46
+[2026-11-27 14:07:51] [INFO] 🔍 Analyzing AMZN [intraday] via alpaca
+[2026-11-27 14:07:51] [INFO] [AMZN][intraday] Signal: HOLD | K:92.76 D:93.7
