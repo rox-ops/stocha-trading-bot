@@ -20,9 +20,7 @@ module.exports = {
     intraday: {
       enabled:      true,
       interval:     '5',               // 5-minute candles
-      cronSchedule: '*/5 9-15 * * 1-5',
-      // For Alpaca (US market hours EST): '*/5 9-15 * * 1-5'
-      // cronSchedule_alpaca: '*/5 9-15 * * 1-5',
+      cronSchedule: '*/5 9-15 * * 1-5', // Weekdays; timezone follows the selected broker
       stochastic:   { kPeriod: 14, dPeriod: 3, slowing: 3 },
       overbought:   80,
       oversold:     20,

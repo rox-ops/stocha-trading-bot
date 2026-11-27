@@ -73,3 +73,17 @@
 [2026-11-27 14:07:51] [INFO] [MSFT][intraday] Signal: HOLD | K:67.17 D:50.46
 [2026-11-27 14:07:51] [INFO] 🔍 Analyzing AMZN [intraday] via alpaca
 [2026-11-27 14:07:51] [INFO] [AMZN][intraday] Signal: HOLD | K:92.76 D:93.7
+[2026-11-27 14:17:02] [INFO] ====================================
+[2026-11-27 14:17:02] [INFO]   STOCHASTIC TRADING BOT  v1.0
+[2026-11-27 14:17:02] [INFO] ====================================
+[2026-11-27 14:17:02] [INFO] 🏦 Broker: Alpaca Markets
+[2026-11-27 14:17:02] [INFO] [Alpaca] Initialized — 📄 Paper mode
+[2026-11-27 14:17:02] [INFO] 🏦 Active broker: ALPACA
+[2026-11-27 14:17:02] [INFO] 🤖 Stochastic Trading Bot starting...
+[2026-11-27 14:17:02] [INFO] 📊 Mode: PAPER
+[2026-11-27 14:17:02] [INFO] 🏦 Broker: ALPACA
+[2026-11-27 14:17:02] [INFO] ⏰ Scheduling [intraday] with cron: */5 9-15 * * 1-5 (America/New_York)
+[2026-11-27 14:17:02] [INFO] ✅ Bot started. Monitoring watchlist...
+[2026-11-27 14:17:02] [INFO] ✅ Dashboard running at http://localhost:3000
+[2026-11-27 14:17:03] [INFO] [Alpaca] WebSocket connected — authenticating...
+[2026-11-27 14:17:03] [INFO] [Alpaca] WebSocket authenticated ✅

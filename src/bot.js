@@ -66,15 +66,30 @@ class TradingBot extends EventEmitter {
   // ------------------------------------------------
 
   _setupSchedules() {
+    const timezone = this.broker === 'alpaca' ? 'America/New_York' : 'Asia/Kolkata';
+
     Object.entries(this.config.timeframes).forEach(([tf, tfConfig]) => {
       if (!tfConfig.enabled) return;
 
-      logger.info(`⏰ Scheduling [${tf}] with cron: ${tfConfig.cronSchedule}`);
+      logger.info(`⏰ Scheduling [${tf}] with cron: ${tfConfig.cronSchedule} (${timezone})`);
 
       this.cronJobs[tf] = cron.schedule(tfConfig.cronSchedule, async () => {
+        if (this.broker === 'alpaca' && tf === 'intraday') {
+          const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: timezone,
+            hour: '2-digit',
+            minute: '2-digit',
+            hourCycle: 'h23',
+          }).formatToParts(new Date());
+          const hour = Number(parts.find(part => part.type === 'hour').value);
+          const minute = Number(parts.find(part => part.type === 'minute').value);
+
+          if (hour === 9 && minute < 35) return;
+        }
+
         logger.info(`⚡ Cron triggered for [${tf}]`);
         await this._runAnalysis(tf);
-      }, { timezone: 'Asia/Kolkata' });
+      }, { timezone });
     });
   }
 
