@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📈 Stochastic Trading Bot Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <span class="logo">📈 StochBot</span>
+      <span id="mode-badge" class="badge badge-paper">PAPER TRADING</span>
+    </div>
+    <div class="header-right">
+      <span id="market-status" class="market-status">🔴 Market Closed</span>
+      <span id="clock" class="clock"></span>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <div class="container">
+
+    <!-- TOP: PORTFOLIO CARDS -->
+    <section class="cards-row">
+      <div class="card">
+        <div class="card-label">💰 Total Capital</div>
+        <div class="card-value" id="total-capital">₹0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">💵 Available</div>
+        <div class="card-value" id="available">₹0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">📊 Realized P&L</div>
+        <div class="card-value" id="realized-pnl">₹0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">📈 Unrealized P&L</div>
+        <div class="card-value" id="unrealized-pnl">₹0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">🏆 Win Rate</div>
+        <div class="card-value" id="win-rate">0%</div>
+      </div>
+      <div class="card">
+        <div class="card-label">📋 Total Trades</div>
+        <div class="card-value" id="total-trades">0</div>
+      </div>
+    </section>
+
+    <!-- ROW 2: CONTROLS + LIVE TICKS -->
+    <section class="row-2">
+      <!-- Settings Panel -->
+      <div class="panel" id="settings-panel">
+        <h3 class="panel-title">⚙️ Timeframe Controls</h3>
+        <div id="timeframe-toggles" class="tf-toggles"></div>
+        <hr />
+        <h3 class="panel-title">🔧 Manual Trigger</h3>
+        <div class="btn-group">
+          <button class="btn btn-blue"   onclick="triggerAnalysis('intraday')">▶ Intraday</button>
+          <button class="btn btn-purple" onclick="triggerAnalysis('weekly')">▶ Weekly</button>
+          <button class="btn btn-orange" onclick="triggerAnalysis('monthly')">▶ Monthly</button>
+        </div>
+        <hr />
+        <h3 class="panel-title">📡 Add to Watchlist</h3>
+        <input id="inp-symbol"    class="inp" placeholder="Symbol (e.g. SBIN)" />
+        <input id="inp-secid"     class="inp" placeholder="Security ID" />
+        <input id="inp-exchange"  class="inp" placeholder="Exchange (NSE_EQ)" value="NSE_EQ" />
+        <button class="btn btn-green" onclick="addToWatchlist()">+ Add</button>
+      </div>
+
+      <!-- Live Price Feed -->
+      <div class="panel" id="live-feed-panel">
+        <h3 class="panel-title">📡 Live Price Feed</h3>
+        <div id="live-prices" class="live-prices"></div>
+      </div>
+    </section>
+
+    <!-- ROW 3: OPEN POSITIONS + SIGNALS -->
+    <section class="row-3">
+      <!-- Open Positions -->
+      <div class="panel" id="positions-panel">
+        <h3 class="panel-title">📂 Open Positions</h3>
+        <div class="table-wrap">
+          <table class="data-table" id="positions-table">
+            <thead>
+              <tr>
+                <th>Symbol</th><th>TF</th><th>Side</th><th>Qty</th>
+                <th>Entry</th><th>SL</th><th>Target</th><th>P&L</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="positions-tbody">
+              <tr><td colspan="9" class="empty">No open positions</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Signal History -->
+      <div class="panel" id="signals-panel">
+        <h3 class="panel-title">🔔 Signal History</h3>
+        <div class="filter-row">
+          <select id="tf-filter" onchange="filterSignals()">
+            <option value="">All Timeframes</option>
+            <option value="intraday">Intraday</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+          <select id="sig-filter" onchange="filterSignals()">
+            <option value="">All Signals</option>
+            <option value="BUY">BUY</option>
+            <option value="SELL">SELL</option>
+            <option value="HOLD">HOLD</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="signals-table">
+            <thead>
+              <tr>
+                <th>Time</th><th>Symbol</th><th>TF</th><th>Signal</th>
+                <th>%K</th><th>%D</th><th>Price</th><th>Trend</th><th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="signals-tbody">
+              <tr><td colspan="9" class="empty">Waiting for signals...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 4: TRADE HISTORY + LOG -->
+    <section class="row-4">
+      <!-- Trade History -->
+      <div class="panel" id="trades-panel">
+        <h3 class="panel-title">📜 Trade History</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Symbol</th><th>Side</th><th>Entry</th><th>Exit</th>
+                <th>Qty</th><th>P&L</th><th>Status</th><th>Exit Reason</th>
+              </tr>
+            </thead>
+            <tbody id="trades-tbody">
+              <tr><td colspan="8" class="empty">No completed trades</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Activity Log -->
+      <div class="panel" id="log-panel">
+        <div class="log-header">
+          <h3 class="panel-title">📋 Activity Log</h3>
+          <button class="btn btn-sm" onclick="clearLog()">Clear</button>
+        </div>
+        <div id="log-container" class="log-container"></div>
+      </div>
+    </section>
+
+    <!-- STOCHASTIC GAUGE -->
+    <section class="gauge-section">
+      <div class="panel">
+        <h3 class="panel-title">📊 Stochastic Gauge (Latest)</h3>
+        <div id="gauge-container" class="gauge-container"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
